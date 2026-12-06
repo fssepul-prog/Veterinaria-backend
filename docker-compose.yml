@@ -4,6 +4,9 @@ services:
     environment:
       MYSQL_DATABASE: veterinaria_auth
       MYSQL_ROOT_PASSWORD: ${AUTH_DB_PASSWORD}
+      # Usuario propio con permisos solo sobre veterinaria_auth (se crea al iniciar un volumen vacío)
+      MYSQL_USER: auth_app
+      MYSQL_PASSWORD: ${AUTH_DB_PASSWORD}
     volumes:
       - datos-auth:/var/lib/mysql
     healthcheck:
@@ -17,6 +20,8 @@ services:
     environment:
       MYSQL_DATABASE: veterinaria_san_marcos
       MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_USER: clinica_app
+      MYSQL_PASSWORD: ${DB_PASSWORD}
     volumes:
       - datos-clinica:/var/lib/mysql
     healthcheck:
@@ -32,7 +37,7 @@ services:
         condition: service_healthy
     environment:
       AUTH_DB_URL: jdbc:mysql://db-auth:3306/veterinaria_auth?useSSL=false&allowPublicKeyRetrieval=true
-      AUTH_DB_USER: root
+      AUTH_DB_USER: auth_app
       AUTH_DB_PASSWORD: ${AUTH_DB_PASSWORD}
       JWT_SECRET: ${JWT_SECRET}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD}
@@ -48,7 +53,7 @@ services:
         condition: service_healthy
     environment:
       DB_URL: jdbc:mysql://db-clinica:3306/veterinaria_san_marcos?useSSL=false&allowPublicKeyRetrieval=true
-      DB_USER: root
+      DB_USER: clinica_app
       DB_PASSWORD: ${DB_PASSWORD}
       JWT_SECRET: ${JWT_SECRET}
       APP_CORS_ALLOWED_ORIGIN: ${APP_CORS_ALLOWED_ORIGIN}
